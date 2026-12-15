@@ -9,8 +9,41 @@ viewport + AI generation pipeline), built entirely with free/open-source tools.
 - **Zero-cost AI pipeline**: text → image → 3D, with multi-model failover
 
 > Phase 1 + Phase 2 complete (offline viewport + full generation pipeline).
-> Phase 3 (sculpt/rig), Phase 4 (wardrobe/AR), Phase 5 (Blender/R2) are
-> scaffolded with live UI and documented stubs.
+> Phase 3 (sculpt / rig / IK / spring bones) is live. Phase 4 (wardrobe/AR) and
+> Phase 5 (Blender/R2) are scaffolded with live UI and documented stubs.
+
+---
+
+## Download — v1.2 (debug-signed, tap to install)
+
+| | |
+|---|---|
+| **Short link** | **https://is.gd/zuytHt** |
+| Mirror | https://tinyurl.com/2bnqevxz |
+| Release page | https://github.com/khansherali5426-hue/3d-ai-studio/releases/tag/v1.2 |
+| Asset | `3D-AI-Studio-v1.2.apk` — 20,149,661 bytes |
+
+`minSdk 26` · `targetSdk 35` · `compileSdk 37` · versionCode 3
+
+The link serves the file as `application/vnd.android.package-archive` with
+`content-disposition: attachment`, so tapping it opens the Android installer.
+
+### What v1.2 fixes
+
+- **The character is visible on every screen.** Compose measures the viewport
+  card with `boundsInRoot()` and pushes the dp rect into
+  `StudioCmd.setRenderRect(x, y, w, h)`; the Three.js canvas is positioned and
+  resized to exactly that rect and the camera refits. Previously the WebView sat
+  behind opaque Compose columns, so the mesh was rendered but always hidden.
+- **Framing.** `frameBox()` projects all 8 world corners and bisects for the
+  smallest camera distance that keeps them on screen (worst NDC 0.94 across
+  aspect 1.11–2.77). The old analytic fit pushed wide meshes out of frame.
+- **Rigging.** `rig_engine.js` auto-maps Mixamo / VRM0-1 / Bip01 / Maya
+  skeletons, solves two-bone IK for hands and feet (law of cosines + pole), and
+  runs spring bones for hair/cloth. Rig screen adds end-effector sliders, a
+  springs toggle and a cyan skeleton overlay.
+- **Look.** Tilted hair cap (no more intersecting spikes), fringe + side sweep,
+  eyes/brows/mouth meshes, shoulder balls, brighter outfit palette.
 
 ---
 
